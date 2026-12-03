@@ -74,8 +74,8 @@ test('tfoot', () => {
 test('unknown tag defaults to div', () => {
   expect(GetVirtualDomTag.getVirtualDomTag('unknown')).toBe(VirtualDomElements.Div)
   expect(GetVirtualDomTag.getVirtualDomTag('')).toBe(VirtualDomElements.Div)
-  // @ts-expect-error
+  // @ts-expect-error The runtime fallback must handle an undefined tag.
   expect(GetVirtualDomTag.getVirtualDomTag(undefined)).toBe(VirtualDomElements.Div)
-  // @ts-expect-error
+  // @ts-expect-error The runtime fallback must handle a null tag.
   expect(GetVirtualDomTag.getVirtualDomTag(null)).toBe(VirtualDomElements.Div)
 })

@@ -7,6 +7,12 @@ import * as IsSelfClosingTag from '../IsSelfClosingTag/IsSelfClosingTag.ts'
 import * as ParseText from '../ParseText/ParseText.ts'
 import * as TokenizeHtml from '../TokenizeHtml/TokenizeHtml.ts'
 
+interface HtmlDomNode {
+  [attribute: string]: unknown
+  childCount: number
+  type: number
+}
+
 export const parseHtml = (html: string, allowedAttributes: readonly string[]): readonly VirtualDomNode[] => {
   Assert.string(html)
   Assert.array(allowedAttributes)
@@ -14,12 +20,12 @@ export const parseHtml = (html: string, allowedAttributes: readonly string[]): r
   const dom: VirtualDomNode[] = []
   // The root is mutated through the current alias and must be recreated for every parse.
   // eslint-disable-next-line virtual-dom/hoist-static-nodes
-  const root: VirtualDomNode = {
+  const root: HtmlDomNode = {
     childCount: 0,
     type: VirtualDomElements.Root,
   }
-  let current: any = root
-  const stack: VirtualDomNode[] = [root]
+  let current = root
+  const stack: HtmlDomNode[] = [root]
   let attributeName = ''
   let currentTagIsSelfClosing = false
   for (const token of tokens) {

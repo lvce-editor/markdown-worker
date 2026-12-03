@@ -1,6 +1,8 @@
-export const getVirtualDomChildCount = (markdownDom: any): number => {
+import type { VirtualDomNode } from '@lvce-editor/virtual-dom-worker'
+
+export const getVirtualDomChildCount = (markdownDom: readonly VirtualDomNode[]): number => {
   const max = markdownDom.length - 1
-  let stack: any[] = []
+  let stack: VirtualDomNode[] = []
   for (let i = max; i >= 0; i--) {
     const element = markdownDom[i]
     if (element.childCount > 0) {

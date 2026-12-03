@@ -157,7 +157,7 @@ const topLevelContentTransitions: readonly Transition[] = [
 ]
 
 const getInsideAttributeAfterDoubleQuoteResult = (part: string): TokenizerResult => {
-  const attributeValueMatch = part.match(RE_ATTRIBUTE_VALUE_INSIDE_DOUBLE_QUOTE)
+  const attributeValueMatch = RE_ATTRIBUTE_VALUE_INSIDE_DOUBLE_QUOTE.exec(part)
   if (attributeValueMatch) {
     return tokenizerResult(attributeValueMatch[0], TokenType.AttributeValue, State.AfterAttributeValueInsideDoubleQuote)
   }
