@@ -53,7 +53,7 @@ test('image - with invalid base url', async () => {
 })
 
 test('link - external', async () => {
-  // @ts-ignore
+  // @ts-expect-error The Node test supplies only the location fields the renderer reads.
   globalThis.location = {
     hostname: 'localhost',
     protocol: 'http:',
