@@ -55,7 +55,7 @@
     "@lvce-editor/rpc": "^6.4.0",
     "@lvce-editor/rpc-registry": "^9.23.0",
     "@lvce-editor/viewlet-registry": "^4.1.0",
-    "@lvce-editor/virtual-dom-worker": "^9.11.0",
+    "@lvce-editor/virtual-dom-worker": "^11.0.0",
     "jest": "^30.4.2",
     "marked": "^18.0.4",
     "ts-jest": "^29.4.10"
