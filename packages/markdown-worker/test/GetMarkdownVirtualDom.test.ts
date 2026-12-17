@@ -126,5 +126,5 @@ test('horizontal rule with sibling elements', () => {
 
 test('throws error for non-string input', () => {
   // @ts-expect-error The runtime guard must reject a non-string input.
-  expect(() => GetMarkdownVirtualDom.getMarkdownVirtualDom(123)).toThrow()
+  expect(() => GetMarkdownVirtualDom.getMarkdownVirtualDom(123)).toThrow('expected value to be of type string')
 })

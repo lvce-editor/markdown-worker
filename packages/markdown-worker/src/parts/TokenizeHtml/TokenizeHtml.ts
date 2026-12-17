@@ -164,7 +164,7 @@ const getInsideAttributeAfterDoubleQuoteResult = (part: string): TokenizerResult
   return matchTransition(part, afterAttributeValueInsideDoubleQuoteTransitions)
 }
 
-const stateHandlers: Record<number, StateHandler> = {
+const stateHandlers: Record<number, StateHandler | undefined> = {
   [State.AfterAttributeEqualSign]: (part) => matchTransition(part, afterAttributeEqualSignTransitions),
   [State.AfterAttributeName]: (part) => matchTransition(part, afterAttributeNameTransitions),
   [State.AfterAttributeValueClosingQuote]: (part) => matchTransition(part, afterAttributeValueClosingQuoteTransitions),
