@@ -4,6 +4,7 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
+    "test": "node --test test/*.test.ts",
     "build:watch": "esbuild --format=esm --bundle --external:node:buffer --external:electron --external:ws --external:node:worker_threads --watch ../markdown-worker/src/markdownWorkerMain.ts --outfile=../../.tmp/dist/dist/markdownWorkerMain.js"
   },
   "keywords": [],

@@ -15,6 +15,13 @@ export default defineConfig([
     },
   },
   {
+    // Advisories are published independently of commits, so the bundled dependency audit needs a schedule.
+    files: ['.github/workflows/audit.yml'],
+    rules: {
+      'github-actions/on': 'off',
+    },
+  },
+  {
     files: ['packages/markdown-worker/test/**/*.ts'],
     rules: {
       'virtual-dom/prefer-constants': 'off',
