@@ -4,7 +4,7 @@ import * as TokenizeHtml from '../src/parts/TokenizeHtml/TokenizeHtml.ts'
 import { UnexpectedTokenError } from '../src/parts/UnexpectedTokenError/UnexpectedTokenError.ts'
 
 test('plain text', () => {
-  expect(TokenizeHtml.tokenizeHtml('Hello World')).toEqual([
+  expect(TokenizeHtml.tokenizeHtml('Hello World')).toStrictEqual([
     {
       text: 'Hello World',
       type: TokenType.Content,
@@ -13,7 +13,7 @@ test('plain text', () => {
 })
 
 test('simple tag', () => {
-  expect(TokenizeHtml.tokenizeHtml('<div>')).toEqual([
+  expect(TokenizeHtml.tokenizeHtml('<div>')).toStrictEqual([
     {
       text: '<',
       type: TokenType.OpeningAngleBracket,
@@ -30,7 +30,7 @@ test('simple tag', () => {
 })
 
 test('closing tag', () => {
-  expect(TokenizeHtml.tokenizeHtml('</div>')).toEqual([
+  expect(TokenizeHtml.tokenizeHtml('</div>')).toStrictEqual([
     {
       text: '<',
       type: TokenType.OpeningAngleBracket,
@@ -51,7 +51,7 @@ test('closing tag', () => {
 })
 
 test('tag with attribute', () => {
-  expect(TokenizeHtml.tokenizeHtml('<div class="test">')).toEqual([
+  expect(TokenizeHtml.tokenizeHtml('<div class="test">')).toStrictEqual([
     {
       text: '<',
       type: TokenType.OpeningAngleBracket,
@@ -92,7 +92,7 @@ test('tag with attribute', () => {
 })
 
 test('comment', () => {
-  expect(TokenizeHtml.tokenizeHtml('<!-- test -->')).toEqual([
+  expect(TokenizeHtml.tokenizeHtml('<!-- test -->')).toStrictEqual([
     {
       text: '<!--',
       type: TokenType.CommentStart,
@@ -109,7 +109,7 @@ test('comment', () => {
 })
 
 test.skip('self closing tag', () => {
-  expect(TokenizeHtml.tokenizeHtml('<img/>')).toEqual([
+  expect(TokenizeHtml.tokenizeHtml('<img/>')).toStrictEqual([
     {
       text: '<',
       type: TokenType.OpeningAngleBracket,
@@ -130,7 +130,7 @@ test.skip('throws on invalid token', () => {
 })
 
 test('tag with multiple attributes', () => {
-  expect(TokenizeHtml.tokenizeHtml('<img src="test.png" alt="test">')).toEqual([
+  expect(TokenizeHtml.tokenizeHtml('<img src="test.png" alt="test">')).toStrictEqual([
     {
       text: '<',
       type: TokenType.OpeningAngleBracket,
@@ -195,7 +195,7 @@ test('tag with multiple attributes', () => {
 })
 
 test.skip('tag with single quotes', () => {
-  expect(TokenizeHtml.tokenizeHtml("<div class='test'>")).toEqual([
+  expect(TokenizeHtml.tokenizeHtml("<div class='test'>")).toStrictEqual([
     {
       text: '<',
       type: TokenType.OpeningAngleBracket,
@@ -236,7 +236,7 @@ test.skip('tag with single quotes', () => {
 })
 
 test('tag with unquoted attribute', () => {
-  expect(TokenizeHtml.tokenizeHtml('<div class=test>')).toEqual([
+  expect(TokenizeHtml.tokenizeHtml('<div class=test>')).toStrictEqual([
     {
       text: '<',
       type: TokenType.OpeningAngleBracket,
@@ -269,7 +269,7 @@ test('tag with unquoted attribute', () => {
 })
 
 test('tag with boolean attribute', () => {
-  expect(TokenizeHtml.tokenizeHtml('<input disabled>')).toEqual([
+  expect(TokenizeHtml.tokenizeHtml('<input disabled>')).toStrictEqual([
     {
       text: '<',
       type: TokenType.OpeningAngleBracket,
@@ -302,23 +302,23 @@ test('unexpected character after closing tag name', () => {
 })
 
 test('whitespace after closing tag name', () => {
-  expect(TokenizeHtml.tokenizeHtml('<div></a ')).toEqual(expect.anything())
+  expect(TokenizeHtml.tokenizeHtml('<div></a ')).toStrictEqual(expect.anything())
 })
 
 test('doctype', () => {
-  expect(TokenizeHtml.tokenizeHtml('<!DOCTYPE html>')).toEqual(expect.anything())
+  expect(TokenizeHtml.tokenizeHtml('<!DOCTYPE html>')).toStrictEqual(expect.anything())
 })
 
 test('invalid closing tag - angle bracket after slash', () => {
-  expect(TokenizeHtml.tokenizeHtml('<div></>')).toEqual(expect.anything())
+  expect(TokenizeHtml.tokenizeHtml('<div></>')).toStrictEqual(expect.anything())
 })
 
 test('invalid closing tag - whitespace after slash', () => {
-  expect(TokenizeHtml.tokenizeHtml('<div></ ')).toEqual(expect.anything())
+  expect(TokenizeHtml.tokenizeHtml('<div></ ')).toStrictEqual(expect.anything())
 })
 
 test('self closing tag with attribute', () => {
-  expect(TokenizeHtml.tokenizeHtml('<img src=""/>')).toEqual(expect.anything())
+  expect(TokenizeHtml.tokenizeHtml('<img src=""/>')).toStrictEqual(expect.anything())
 })
 
 test('opening angle bracket when attribute is expected', () => {
@@ -330,47 +330,47 @@ test('attribute value newline', () => {
 })
 
 test('unexpected angle bracket', () => {
-  expect(TokenizeHtml.tokenizeHtml('< >')).toEqual(expect.anything())
+  expect(TokenizeHtml.tokenizeHtml('< >')).toStrictEqual(expect.anything())
 })
 
 test('unexpected self closing tag', () => {
-  expect(TokenizeHtml.tokenizeHtml('< />')).toEqual(expect.anything())
+  expect(TokenizeHtml.tokenizeHtml('< />')).toStrictEqual(expect.anything())
 })
 
 test('unexpected attribute', () => {
-  expect(TokenizeHtml.tokenizeHtml('< abc')).toEqual(expect.anything())
+  expect(TokenizeHtml.tokenizeHtml('< abc')).toStrictEqual(expect.anything())
 })
 
 test('unexpected opening angle bracket', () => {
-  expect(TokenizeHtml.tokenizeHtml('< <')).toEqual(expect.anything())
+  expect(TokenizeHtml.tokenizeHtml('< <')).toStrictEqual(expect.anything())
 })
 
 test('emoji content', () => {
-  expect(TokenizeHtml.tokenizeHtml('😀')).toEqual(expect.anything())
+  expect(TokenizeHtml.tokenizeHtml('😀')).toStrictEqual(expect.anything())
 })
 
 test('closing tag at start', () => {
-  expect(TokenizeHtml.tokenizeHtml('</div')).toEqual(expect.anything())
+  expect(TokenizeHtml.tokenizeHtml('</div')).toStrictEqual(expect.anything())
 })
 
 test('slash at start', () => {
-  expect(TokenizeHtml.tokenizeHtml('/')).toEqual(expect.anything())
+  expect(TokenizeHtml.tokenizeHtml('/')).toStrictEqual(expect.anything())
 })
 
 test('content after angle bracket', () => {
-  expect(TokenizeHtml.tokenizeHtml('<.')).toEqual(expect.anything())
+  expect(TokenizeHtml.tokenizeHtml('<.')).toStrictEqual(expect.anything())
 })
 
 test('content after angle bracket 2', () => {
-  expect(TokenizeHtml.tokenizeHtml('<?')).toEqual(expect.anything())
+  expect(TokenizeHtml.tokenizeHtml('<?')).toStrictEqual(expect.anything())
 })
 
 test('empty tag', () => {
-  expect(TokenizeHtml.tokenizeHtml('<>')).toEqual(expect.anything())
+  expect(TokenizeHtml.tokenizeHtml('<>')).toStrictEqual(expect.anything())
 })
 
 test('emoji tag', () => {
-  expect(TokenizeHtml.tokenizeHtml('<😀')).toEqual(expect.anything())
+  expect(TokenizeHtml.tokenizeHtml('<😀')).toStrictEqual(expect.anything())
 })
 
 test('emoji closing tag', () => {
@@ -378,14 +378,14 @@ test('emoji closing tag', () => {
 })
 
 test('invalid doctype', () => {
-  expect(TokenizeHtml.tokenizeHtml('<!abc')).toEqual(expect.anything())
+  expect(TokenizeHtml.tokenizeHtml('<!abc')).toStrictEqual(expect.anything())
 })
 
 test('input', () => {
   const html = `<h1>test readme</h1>
 <input onfocus=javascript:alert(1) autofocus>
 `
-  expect(TokenizeHtml.tokenizeHtml(html)).toEqual([
+  expect(TokenizeHtml.tokenizeHtml(html)).toStrictEqual([
     { text: '<', type: 1 },
     { text: 'h1', type: 3 },
     { text: '>', type: 2 },

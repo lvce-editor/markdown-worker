@@ -19,15 +19,15 @@ const languages = [
 ]
 
 test('returns language matching id', () => {
-  expect(getCodeBlockLanguage('JavaScript', languages)).toEqual(languages[0])
+  expect(getCodeBlockLanguage('JavaScript', languages)).toStrictEqual(languages[0])
 })
 
 test('returns language matching file extension alias', () => {
-  expect(getCodeBlockLanguage('sh', languages)).toEqual(languages[1])
+  expect(getCodeBlockLanguage('sh', languages)).toStrictEqual(languages[1])
 })
 
 test('returns language matching contributed alias', () => {
-  expect(getCodeBlockLanguage('shell title=setup', languages)).toEqual(languages[1])
+  expect(getCodeBlockLanguage('shell title=setup', languages)).toStrictEqual(languages[1])
 })
 
 test('ignores languages without tokenizers', () => {

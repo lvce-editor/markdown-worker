@@ -5,13 +5,13 @@ import * as ParseHtml from '../src/parts/ParseHtml/ParseHtml.ts'
 test('text', () => {
   const html = 'Hello World'
   const allowedAttributes: readonly string[] = []
-  expect(ParseHtml.parseHtml(html, allowedAttributes)).toEqual([text('Hello World')])
+  expect(ParseHtml.parseHtml(html, allowedAttributes)).toStrictEqual([text('Hello World')])
 })
 
 test('heading', () => {
   const html = '<h1>Hello World</h1>'
   const allowedAttributes: readonly string[] = []
-  expect(ParseHtml.parseHtml(html, allowedAttributes)).toEqual([
+  expect(ParseHtml.parseHtml(html, allowedAttributes)).toStrictEqual([
     {
       childCount: 1,
       type: VirtualDomElements.H1,
@@ -23,7 +23,7 @@ test('heading', () => {
 test('element with id', () => {
   const html = '<h1 id="hello-world"></h1>'
   const allowedAttributes = ['id']
-  expect(ParseHtml.parseHtml(html, allowedAttributes)).toEqual([
+  expect(ParseHtml.parseHtml(html, allowedAttributes)).toStrictEqual([
     {
       childCount: 0,
       id: 'hello-world',
@@ -35,7 +35,7 @@ test('element with id', () => {
 test('element with with image', () => {
   const html = '<p><img alt="demo" src="./demo.png"></p>'
   const allowedAttributes = ['alt', 'src']
-  expect(ParseHtml.parseHtml(html, allowedAttributes)).toEqual([
+  expect(ParseHtml.parseHtml(html, allowedAttributes)).toStrictEqual([
     {
       childCount: 1,
       type: VirtualDomElements.P,
@@ -52,7 +52,7 @@ test('element with with image', () => {
 test('element with with image and sibling tag', () => {
   const html = '<p><img alt="demo" src="./demo.png"></p><p>more text</p>'
   const allowedAttributes = ['alt', 'src']
-  expect(ParseHtml.parseHtml(html, allowedAttributes)).toEqual([
+  expect(ParseHtml.parseHtml(html, allowedAttributes)).toStrictEqual([
     {
       childCount: 1,
       type: VirtualDomElements.P,
@@ -74,7 +74,7 @@ test('element with with image and sibling tag', () => {
 test('element with two child elements', () => {
   const html = '<div><div></div><div></div></div>'
   const allowedAttributes: readonly string[] = []
-  expect(ParseHtml.parseHtml(html, allowedAttributes)).toEqual([
+  expect(ParseHtml.parseHtml(html, allowedAttributes)).toStrictEqual([
     {
       childCount: 2,
       type: VirtualDomElements.Div,
@@ -93,7 +93,7 @@ test('element with two child elements', () => {
 test('deeply nested tags', () => {
   const html = '<div><div><div></div></div><div></div></div>'
   const allowedAttributes: readonly string[] = []
-  expect(ParseHtml.parseHtml(html, allowedAttributes)).toEqual([
+  expect(ParseHtml.parseHtml(html, allowedAttributes)).toStrictEqual([
     {
       childCount: 2,
       type: VirtualDomElements.Div,
@@ -116,7 +116,7 @@ test('deeply nested tags', () => {
 test('element with disallowed attribute', () => {
   const html = '<h1 onerror="alert(1)"></h1>'
   const allowedAttributes: readonly string[] = []
-  expect(ParseHtml.parseHtml(html, allowedAttributes)).toEqual([
+  expect(ParseHtml.parseHtml(html, allowedAttributes)).toStrictEqual([
     {
       childCount: 0,
       type: VirtualDomElements.H1,
@@ -127,7 +127,7 @@ test('element with disallowed attribute', () => {
 test('nested element with id', () => {
   const html = '<p>some text<a href="#">link</a></p>'
   const allowedAttributes = ['href']
-  expect(ParseHtml.parseHtml(html, allowedAttributes)).toEqual([
+  expect(ParseHtml.parseHtml(html, allowedAttributes)).toStrictEqual([
     {
       childCount: 2,
       type: VirtualDomElements.P,
@@ -145,7 +145,7 @@ test('nested element with id', () => {
 test('strong text followed by a link remains inline', () => {
   const html = '<p><strong>Full Changelog</strong>: <a href="https://example.com/compare/v1...v2">https://example.com/compare/v1...v2</a></p>'
   const allowedAttributes = ['href']
-  expect(ParseHtml.parseHtml(html, allowedAttributes)).toEqual([
+  expect(ParseHtml.parseHtml(html, allowedAttributes)).toStrictEqual([
     {
       childCount: 3,
       type: VirtualDomElements.P,
@@ -168,7 +168,7 @@ test('strong text followed by a link remains inline', () => {
 test('element with class', () => {
   const html = '<div class="EditorRow"></div>'
   const allowedAttributes = ['className']
-  expect(ParseHtml.parseHtml(html, allowedAttributes)).toEqual([
+  expect(ParseHtml.parseHtml(html, allowedAttributes)).toStrictEqual([
     {
       childCount: 0,
       className: 'EditorRow',
@@ -180,7 +180,7 @@ test('element with class', () => {
 test('text with angle bracket', () => {
   const html = '<div>&gt;</div>'
   const allowedAttributes: readonly string[] = []
-  expect(ParseHtml.parseHtml(html, allowedAttributes)).toEqual([
+  expect(ParseHtml.parseHtml(html, allowedAttributes)).toStrictEqual([
     {
       childCount: 1,
       type: VirtualDomElements.Div,
@@ -192,7 +192,7 @@ test('text with angle bracket', () => {
 test('text with quotes', () => {
   const html = '<h2>&quot;What&#39;s Changed&quot;</h2>'
   const allowedAttributes: readonly string[] = []
-  expect(ParseHtml.parseHtml(html, allowedAttributes)).toEqual([
+  expect(ParseHtml.parseHtml(html, allowedAttributes)).toStrictEqual([
     {
       childCount: 1,
       type: VirtualDomElements.H2,
@@ -204,7 +204,7 @@ test('text with quotes', () => {
 test('closing tag updates current element correctly', () => {
   const html = '<div><p>text</p><span>more</span></div>'
   const allowedAttributes: readonly string[] = []
-  expect(ParseHtml.parseHtml(html, allowedAttributes)).toEqual([
+  expect(ParseHtml.parseHtml(html, allowedAttributes)).toStrictEqual([
     {
       childCount: 2,
       type: VirtualDomElements.Div,
@@ -233,7 +233,7 @@ test('closing tag updates current element correctly', () => {
 test('duplicate closing tag', () => {
   const html = '<div><p>text</p></p></p></div>'
   const allowedAttributes: readonly string[] = []
-  expect(ParseHtml.parseHtml(html, allowedAttributes)).toEqual([
+  expect(ParseHtml.parseHtml(html, allowedAttributes)).toStrictEqual([
     {
       childCount: 1,
       type: VirtualDomElements.Div,

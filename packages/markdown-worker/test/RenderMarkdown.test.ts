@@ -97,7 +97,7 @@ test('code block - syntax highlighted using contributed extension alias', async 
       ],
     }),
   ).toBe('<pre><code class="language-sh"><span class="Token Command">git</span><span class="Token Text"> status</span>\n</code></pre>\n')
-  expect(mockRendererRpc.invocations).toEqual([
+  expect(mockRendererRpc.invocations).toStrictEqual([
     [
       'SendMessagePortToSyntaxHighlightingWorker.sendMessagePortToSyntaxHighlightingWorker',
       expect.anything(),
